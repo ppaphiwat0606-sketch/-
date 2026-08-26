@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บ๊อบ ไก่ย่าง สูตรเด็ด - Shop Mockup Studio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Prompt:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        flame: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            800: '#9f1239',
+                            900: '#881337',
+                            950: '#4c0519',
+                        },
+                        amberflame: '#ff9900',
+                        charcoal: '#121212'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'Kanit', 'sans-serif'],
+                        display: ['Kanit', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', 'Kanit', sans-serif;
+            background-color: #0c0a09;
+            color: #f5f5f4;
+        }
+
+        .gradient-red-flame {
+            background: linear-gradient(135deg, #9f1239 0%, #e11d48 50%, #ff5722 100%);
+        }
+
+        .gradient-dark-red {
+            background: linear-gradient(180deg, #1c0a0e 0%, #0c0a09 100%);
+        }
+
+        .neon-glow-red {
+            box-shadow: 0 0 25px rgba(225, 29, 72, 0.6), 0 0 10px rgba(255, 153, 0, 0.4);
+        }
+
+        .signboard-3d {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(225, 29, 72, 0.5);
+            border: 4px solid #f59e0b;
+        }
+
+        /* Perspective FX for Mockups */
+        .perspective-container {
+            perspective: 1000px;
+        }
+
+        .mockup-3d-card {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .mockup-3d-card:hover {
+            transform: rotateY(-5deg) rotateX(4deg) translateZ(10px);
+        }
+
+        .wood-texture {
+            background-color: #2b1810;
+            background-image: radial-gradient(#3a2116 15%, transparent 16%), radial-gradient(#3a2116 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="bg-neutral-900/90 backdrop-blur-md border-b border-red-900/50 sticky top-0 z-50 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-amber-500 shadow-lg neon-glow-red flex-shrink-0 bg-black">
+                    <img id="headerLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%239f1239'/><text x='50%' y='55%' text-anchor='middle' fill='%23fbbf24' font-size='20' font-weight='bold'>บ๊อบ</text></svg>" alt="Logo" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-400 to-amber-300 font-display">
+                        บ๊อบ ไก่ย่าง สูตรเด็ด
+                    </h1>
+                    <p class="text-xs text-red-300/80">ระบบสตูดิโอออกแบบ Mockup ร้านไก่ย่างโทนสีแดง</p>
+                </div>
+            </div>
+
+            <!-- Tab Buttons (3 Main Mockup Files/Views) -->
+            <nav class="flex bg-neutral-950 p-1.5 rounded-xl border border-red-900/40 text-sm font-medium overflow-x-auto w-full sm:w-auto">
+                <button onclick="switchTab('tab-storefront')" id="btn-tab-storefront" class="tab-btn px-4 py-2 rounded-lg transition flex items-center gap-2 text-white bg-red-700 shadow-md">
+                    <i class="fa-solid font-bold fa-store text-amber-300"></i>
+                    <span>1. หน้าร้าน & คีออส</span>
+                </button>
+                <button onclick="switchTab('tab-menu')" id="btn-tab-menu" class="tab-btn px-4 py-2 rounded-lg transition flex items-center gap-2 text-neutral-400 hover:text-white hover:bg-neutral-900">
+                    <i class="fa-solid fa-utensils text-amber-300"></i>
+                    <span>2. เมนู & เดลิเวอรี</span>
+                </button>
+                <button onclick="switchTab('tab-packaging')" id="btn-tab-packaging" class="tab-btn px-4 py-2 rounded-lg transition flex items-center gap-2 text-neutral-400 hover:text-white hover:bg-neutral-900">
+                    <i class="fa-solid fa-box-open text-amber-300"></i>
+                    <span>3. กล่อง & ยูนิฟอร์ม</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Control Panel Sidebar -->
+        <aside class="lg:col-span-4 space-y-6">
+            <div class="bg-neutral-900 border border-red-900/40 rounded-2xl p-5 shadow-xl">
+                <h2 class="text-lg font-bold text-amber-400 mb-4 flex items-center gap-2 border-b border-neutral-800 pb-3">
+                    <i class="fa-solid fa-sliders text-red-500"></i> ปรับแต่งข้อมูลแบรนด์ร้าน
+                </h2>
+
+                <div class="space-y-4">
+                    <!-- Logo Upload / Preview -->
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-2">อัปโหลดรูปโลโก้ร้าน (PNG / JPG)</label>
+                        <div class="flex items-center gap-3">
+                            <div class="w-16 h-16 rounded-xl border-2 border-red-500 bg-black overflow-hidden flex-shrink-0 shadow-md">
+                                <img id="logoPreview" src="" alt="Custom Logo" class="w-full h-full object-cover">
+                            </div>
+                            <input type="file" id="logoInput" accept="image/*" class="block w-full text-xs text-neutral-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-red-950 file:text-red-300 hover:file:bg-red-900 cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Store Name -->
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1">ชื่อร้านค้า</label>
+                        <input type="text" id="inputStoreName" value="บ๊อบ ไก่ย่าง สูตรเด็ด" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                    </div>
+
+                    <!-- Slogan / Tagline -->
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1">สโลแกนร้าน</label>
+                        <input type="text" id="inputSlogan" value="หอมกรุ่น · นุ่มฉ่ำ · อร่อยทุกคำ" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1">เบอร์โทรศัพท์สั่งอาหาร</label>
+                        <input type="text" id="inputPhone" value="098-765-4321" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                    </div>
+
+                    <!-- Main Red Theme Shade -->
+                    <div>
+                        <label class="block text-xs font-semibold text-neutral-300 mb-1">โทนสีหลักหน้าร้าน</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setThemeShade('classic')" class="py-2 text-xs font-bold rounded-lg bg-red-700 hover:opacity-90 border border-red-500 text-white">คลาสสิก</button>
+                            <button onclick="setThemeShade('fire')" class="py-2 text-xs font-bold rounded-lg bg-gradient-to-r from-red-600 to-amber-600 hover:opacity-90 border border-amber-500 text-white">เปลวไฟ</button>
+                            <button onclick="setThemeShade('dark')" class="py-2 text-xs font-bold rounded-lg bg-red-950 hover:opacity-90 border border-red-800 text-white">เข้มพรีเมียม</button>
+                            <button onclick="setThemeShade('neon')" class="py-2 text-xs font-bold rounded-lg bg-rose-600 hover:opacity-90 border border-rose-400 text-white">นีออนเรืองแสง</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Banner Generator Widget -->
+            <div class="bg-gradient-to-br from-neutral-900 via-neutral-900 to-red-950/40 border border-red-800/50 rounded-2xl p-5 shadow-xl">
+                <h3 class="text-md font-bold text-amber-400 mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-red-500"></i> AI สร้างภาพแบนเนอร์ร้าน
+                </h3>
+                <p class="text-xs text-neutral-400 mb-3">สร้างภาพโปรโมชั่นไก่ย่างสีแดงสมจริงด้วย Gemini 3.1 Flash Image API</p>
+                <div class="space-y-3">
+                    <textarea id="aiPrompt" rows="2" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-red-500" placeholder="ระบุไอเดียภาพ เช่น ไก่ย่างหมักสมุนไพรสีเหลืองทองบนเตาถ่านเปลวไฟร้อนแรง โทนสีแดงดำ"></textarea>
+                    <button onclick="generateAIBanner()" id="btnGenerateAI" class="w-full py-2.5 px-4 bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-image"></i>
+                        <span>สร้างแบนเนอร์ด้วย AI</span>
+                    </button>
+                    <div id="aiStatus" class="hidden text-xs text-center text-amber-300 animate-pulse mt-2">กำลังสร้างภาพด้วย AI...</div>
+                </div>
+            </div>
+
+            <div class="bg-neutral-900/50 border border-neutral-800 rounded-2xl p-4 text-center">
+                <button onclick="window.print()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs rounded-xl border border-neutral-700 font-semibold transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> พิมพ์ / ส่งออก Mockup (PDF)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Mockup View Area -->
+        <section class="lg:col-span-8">
+
+            <!-- TAB 1: STOREFRONT & KIOSK MOCKUP -->
+            <div id="tab-storefront" class="tab-content space-y-6">
+                <!-- Mockup Card 1: Main Shop Signboard & Kiosk -->
+                <div class="bg-neutral-900 border border-red-900/40 rounded-3xl p-6 shadow-2xl overflow-hidden relative">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800 px-3 py-1 rounded-full">
+                            Mockup View 1.1: ป้ายหน้าร้าน & ซุ้มคีออสขายไก่ย่าง
+                        </span>
+                        <span class="text-xs text-neutral-400"><i class="fa-solid fa-lightbulb text-amber-400"></i> มุมมองจำลองหน้าร้านจริง</span>
+                    </div>
+
+                    <!-- 3D Kiosk Container -->
+                    <div class="perspective-container my-4">
+                        <div id="kioskCard" class="mockup-3d-card bg-neutral-950 rounded-2xl border-2 border-red-800 overflow-hidden shadow-2xl relative">
+                            <!-- Roof Canopy (Red & Yellow Stripes) -->
+                            <div class="h-12 bg-gradient-to-r from-red-700 via-red-600 to-amber-600 flex items-center justify-between px-6 border-b-4 border-amber-500 shadow-md">
+                                <div class="w-full flex justify-around">
+                                    <div class="h-12 w-8 bg-red-800 rounded-b-lg shadow"></div>
+                                    <div class="h-12 w-8 bg-amber-500 rounded-b-lg shadow"></div>
+                                    <div class="h-12 w-8 bg-red-800 rounded-b-lg shadow"></div>
+                                    <div class="h-12 w-8 bg-amber-500 rounded-b-lg shadow"></div>
+                                    <div class="h-12 w-8 bg-red-800 rounded-b-lg shadow"></div>
+                                    <div class="h-12 w-8 bg-amber-500 rounded-b-lg shadow"></div>
+                                </div>
+                            </div>
+
+                            <!-- Main Store Signboard -->
+                            <div class="relative bg-gradient-to-r from-red-950 via-red-900 to-neutral-900 p-6 flex flex-col md:flex-row items-center justify-between border-b border-red-800 gap-4">
+                                <div class="flex items-center gap-4">
+                                    <!-- Dynamic Logo Holder -->
+                                    <div class="w-24 h-24 rounded-full border-4 border-amber-400 bg-black overflow-hidden shadow-2xl neon-glow-red flex-shrink-0 relative">
+                                        <img class="logo-render w-full h-full object-cover" src="" alt="Bob Chicken Logo">
+                                    </div>
+                                    <div>
+                                        <div class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-1">🔥 ต้นตำรับย่างเตาถ่าน</div>
+                                        <h2 class="store-name-render text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-500 drop-shadow-lg">
+                                            บ๊อบ ไก่ย่าง สูตรเด็ด
+                                        </h2>
+                                        <p class="slogan-render text-sm text-red-200 mt-1 font-medium">
+                                            หอมกรุ่น · นุ่มฉ่ำ · อร่อยทุกคำ
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="bg-red-950/80 border border-amber-500/50 rounded-xl p-3 text-center min-w-[140px]">
+                                    <span class="text-[10px] text-amber-300 font-bold block">สั่งซื้อ / โทรจอง</span>
+                                    <span class="phone-render text-sm font-extrabold text-white">098-765-4321</span>
+                                </div>
+                            </div>
+
+                            <!-- Kiosk Counter Window & Grill Simulation -->
+                            <div class="wood-texture p-6 grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-amber-900/50">
+                                <!-- Glass Display Shelf -->
+                                <div class="bg-neutral-900/90 border border-amber-600/30 rounded-xl p-4 flex flex-col items-center justify-center text-center relative overflow-hidden group">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-red-950/60 to-transparent"></div>
+                                    <i class="fa-solid fa-fire-burner text-3xl text-orange-500 mb-2 animate-bounce"></i>
+                                    <h4 class="text-xs font-bold text-amber-300 relative z-10">ตู้โชว์ไก่ย่างหมุนร้อนๆ</h4>
+                                    <p class="text-[10px] text-neutral-400 relative z-10 mt-1">หนังกรอบ นุ่มฉ่ำ ร้อนตลอดวัน</p>
+                                </div>
+
+                                <!-- Center Promotional Sign -->
+                                <div class="bg-gradient-to-b from-red-900 to-red-950 border border-red-600 rounded-xl p-4 flex flex-col items-center justify-center text-center shadow-inner">
+                                    <span class="bg-amber-500 text-black font-extrabold text-[10px] px-2 py-0.5 rounded-full mb-1">PROMOTION</span>
+                                    <h4 class="text-sm font-extrabold text-white">ชุดไก่ย่างเต็มตัว + ข้าวเหนียว 2</h4>
+                                    <div class="text-xl font-black text-amber-400 my-1">เพียง 199.-</div>
+                                    <span class="text-[10px] text-red-300">แถมฟรี น้ำจิ้มแจ่วสูตรเด็ด!</span>
+                                </div>
+
+                                <!-- Grill Flame Effect -->
+                                <div class="bg-neutral-950 border border-red-900 rounded-xl p-4 flex flex-col items-center justify-center text-center relative overflow-hidden">
+                                    <div class="w-full h-12 rounded-lg overflow-hidden relative">
+                                        <img id="bannerGeneratedPreview" src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=600&q=80" alt="Grill Preview" class="w-full h-full object-cover opacity-80">
+                                    </div>
+                                    <span class="text-[10px] text-neutral-400 mt-2">ภาพบรรยากาศเตาย่างถ่าน</span>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Base Counter -->
+                            <div class="bg-red-950 border-t border-red-800 px-6 py-3 flex justify-between items-center text-xs text-red-200">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-amber-400"></i>
+                                    <span>เปิดบริการทุกวัน 09:00 - 20:00 น.</span>
+                                </div>
+                                <div class="flex gap-3 text-sm">
+                                    <i class="fa-brands fa-facebook text-blue-400"></i>
+                                    <i class="fa-brands fa-line text-green-400"></i>
+                                    <i class="fa-solid fa-phone text-amber-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mockup Sub-item 1.2: Circular Lightbox Sign -->
+                    <div class="mt-8 pt-6 border-t border-neutral-800">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-4">
+                            Mockup View 1.2: ป้ายไฟกลมข้างร้าน (Lightbox Signboard)
+                        </h4>
+                        <div class="flex flex-col sm:flex-row items-center justify-around gap-6 bg-neutral-950 p-6 rounded-2xl border border-neutral-800">
+                            <!-- Circular Lightbox -->
+                            <div class="w-48 h-48 rounded-full border-8 border-neutral-800 bg-gradient-to-br from-red-900 via-red-950 to-black p-4 flex flex-col items-center justify-center text-center shadow-2xl neon-glow-red relative">
+                                <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-amber-400 mb-1">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                                <div class="store-name-render text-xs font-bold text-amber-400">บ๊อบ ไก่ย่าง</div>
+                                <span class="text-[8px] text-red-300">สูตรเด็ด ย่างเตาถ่าน</span>
+                            </div>
+
+                            <!-- Square Wall Mount Sign -->
+                            <div class="w-56 h-36 rounded-xl border-4 border-amber-500 bg-gradient-to-r from-red-900 to-red-950 p-4 flex items-center gap-3 shadow-xl">
+                                <div class="w-16 h-16 rounded-full overflow-hidden border border-amber-400 flex-shrink-0">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                                <div>
+                                    <div class="store-name-render text-sm font-extrabold text-white">บ๊อบ ไก่ย่าง</div>
+                                    <div class="slogan-render text-[9px] text-amber-300">สูตรเด็ด หอมนุ่มฉ่ำ</div>
+                                    <div class="phone-render text-[10px] text-red-200 mt-1">Tel: 098-765-4321</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: MENU BOARD & DELIVERY MOCKUP -->
+            <div id="tab-menu" class="tab-content hidden space-y-6">
+                <div class="bg-neutral-900 border border-red-900/40 rounded-3xl p-6 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800 px-3 py-1 rounded-full">
+                            Mockup View 2.1: ป้ายเมนูหน้าร้าน (Menu Board)
+                        </span>
+                        <span class="text-xs text-neutral-400">โทนสีแดง-ทอง สะดุดตา</span>
+                    </div>
+
+                    <!-- Wall Menu Board Mockup -->
+                    <div class="bg-neutral-950 border-4 border-amber-500 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                        <!-- Menu Header -->
+                        <div class="flex items-center justify-between border-b-2 border-red-800 pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-14 h-14 rounded-full border-2 border-amber-400 overflow-hidden bg-black">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                                <div>
+                                    <h3 class="store-name-render text-xl font-extrabold text-amber-400">บ๊อบ ไก่ย่าง สูตรเด็ด</h3>
+                                    <p class="slogan-render text-xs text-red-300">เมนูอร่อย ไก่ย่างเตาถ่าน ส้มตำ น้ำตก</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="bg-red-700 text-white font-bold text-xs px-3 py-1 rounded-full">เปิดรับออเดอร์ทุกวัน</span>
+                            </div>
+                        </div>
+
+                        <!-- Menu Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Menu Item 1 -->
+                            <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-red-950 rounded-lg flex items-center justify-center text-amber-400 font-bold text-lg">🍗</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-white">ไก่ย่างสูตรเด็ด (ตัว)</h5>
+                                        <p class="text-[10px] text-neutral-400">หมักสมุนไพร ย่างเตาถ่านหอมๆ</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 font-extrabold text-sm">180.-</span>
+                            </div>
+
+                            <!-- Menu Item 2 -->
+                            <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-red-950 rounded-lg flex items-center justify-center text-amber-400 font-bold text-lg">🍖</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-white">ไก่ย่างสูตรเด็ด (ครึ่งตัว)</h5>
+                                        <p class="text-[10px] text-neutral-400">เสิร์ฟพร้อมน้ำจิ้มแจ่วสุดแซ่บ</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 font-extrabold text-sm">95.-</span>
+                            </div>
+
+                            <!-- Menu Item 3 -->
+                            <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-red-950 rounded-lg flex items-center justify-center text-amber-400 font-bold text-lg">🥗</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-white">ส้มตำไทย / ปูปลาร้า</h5>
+                                        <p class="text-[10px] text-neutral-400">เส้นกรอบ มะนาวแท้ รสจัดจ้าน</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 font-extrabold text-sm">50.-</span>
+                            </div>
+
+                            <!-- Menu Item 4 -->
+                            <div class="bg-neutral-900 border border-neutral-800 p-3 rounded-xl flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-red-950 rounded-lg flex items-center justify-center text-amber-400 font-bold text-lg">🌾</div>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-white">ข้าวเหนียวนุ่มเขี้ยวงู</h5>
+                                        <p class="text-[10px] text-neutral-400">ร้อนๆ นุ่มนาน ไม่แข็ง</p>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 font-extrabold text-sm">15.-</span>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Order Banner -->
+                        <div class="mt-6 bg-gradient-to-r from-red-900 to-amber-700 rounded-xl p-3 flex justify-between items-center text-white text-xs font-semibold">
+                            <span>โทรสั่งความอร่อยส่งตรงถึงบ้านคุณ</span>
+                            <span class="phone-render font-black text-amber-300 text-sm">098-765-4321</span>
+                        </div>
+                    </div>
+
+                    <!-- Delivery App Storefront View -->
+                    <div class="mt-8 pt-6 border-t border-neutral-800">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-4">
+                            Mockup View 2.2: หน้าโปรไฟล์ร้านในแอป Delivery (LINE MAN / GrabFood)
+                        </h4>
+                        <div class="max-w-sm mx-auto bg-neutral-950 border border-neutral-800 rounded-3xl overflow-hidden shadow-2xl">
+                            <!-- Mobile App Header Banner -->
+                            <div class="h-32 bg-red-900 relative">
+                                <img id="deliveryCoverImg" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover opacity-60" alt="Cover">
+                                <div class="absolute -bottom-5 left-4 w-16 h-16 rounded-full border-4 border-neutral-950 bg-black overflow-hidden shadow-lg">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                            </div>
+                            <div class="pt-7 px-4 pb-4">
+                                <div class="flex items-center justify-between">
+                                    <h5 class="store-name-render font-bold text-white text-sm">บ๊อบ ไก่ย่าง สูตรเด็ด</h5>
+                                    <span class="text-xs text-amber-400 font-semibold"><i class="fa-solid fa-star"></i> 4.9 (500+)</span>
+                                </div>
+                                <p class="slogan-render text-[11px] text-neutral-400 mt-0.5">ไก่ย่างเตาถ่าน ส้มตำ อาหารอีสาน</p>
+                                <div class="mt-3 flex gap-2">
+                                    <span class="text-[10px] bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded">ส่งฟรี 3 กม.</span>
+                                    <span class="text-[10px] bg-amber-950 text-amber-300 border border-amber-800 px-2 py-0.5 rounded">โค้ดลด 15%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PACKAGING & MERCHANDISE MOCKUP -->
+            <div id="tab-packaging" class="tab-content hidden space-y-6">
+                <div class="bg-neutral-900 border border-red-900/40 rounded-3xl p-6 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-red-400 bg-red-950/80 border border-red-800 px-3 py-1 rounded-full">
+                            Mockup View 3.1: บรรจุภัณฑ์กล่องใส่ไก่ย่าง & ถุงกระดาษ
+                        </span>
+                        <span class="text-xs text-neutral-400">ออกแบบแบรนด์ดิ้งครบชุด</span>
+                    </div>
+
+                    <!-- Packaging Showcase Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Packaging 1: Chicken Paper Box -->
+                        <div class="bg-neutral-950 border border-red-900/60 rounded-2xl p-5 flex flex-col items-center justify-between shadow-xl">
+                            <span class="text-xs font-bold text-neutral-300 mb-3">กล่องกระดาษใส่อาหารแบบหูหิ้ว (Takeaway Box)</span>
+                            <div class="w-full h-48 bg-gradient-to-br from-red-700 via-red-800 to-red-950 rounded-xl border-2 border-amber-500 p-4 flex flex-col items-center justify-center text-center shadow-inner relative overflow-hidden">
+                                <!-- Box Handle Simulation -->
+                                <div class="w-20 h-4 border-2 border-amber-400 rounded-t-lg absolute top-2 bg-red-950"></div>
+                                <div class="w-16 h-16 rounded-full border-2 border-amber-400 overflow-hidden bg-black mb-2 shadow-lg">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                                <h4 class="store-name-render text-lg font-extrabold text-amber-300">บ๊อบ ไก่ย่าง</h4>
+                                <p class="slogan-render text-[10px] text-white">หอมกรุ่น · นุ่มฉ่ำ · อร่อยทุกคำ</p>
+                                <div class="mt-2 text-[9px] bg-black/40 px-3 py-1 rounded-full text-amber-200">
+                                    www.bob-chicken.com
+                                </div>
+                            </div>
+                            <span class="text-[11px] text-neutral-400 mt-3">วัสดุกระดาษคราฟท์ฟู้ดเกรดเก็บความร้อน</span>
+                        </div>
+
+                        <!-- Packaging 2: Kraft Paper Bag -->
+                        <div class="bg-neutral-950 border border-red-900/60 rounded-2xl p-5 flex flex-col items-center justify-between shadow-xl">
+                            <span class="text-xs font-bold text-neutral-300 mb-3">ถุงกระดาษตราหมีหูหิ้ว (Paper Bag)</span>
+                            <div class="w-full h-48 bg-gradient-to-b from-red-900 to-neutral-900 rounded-xl border border-red-700 p-4 flex flex-col items-center justify-center text-center relative shadow-inner">
+                                <div class="w-20 h-20 rounded-full border-2 border-amber-400 overflow-hidden bg-black mb-1 shadow-lg">
+                                    <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                </div>
+                                <h4 class="store-name-render text-sm font-bold text-amber-400">บ๊อบ ไก่ย่าง สูตรเด็ด</h4>
+                                <p class="phone-render text-[10px] text-red-200 mt-1">สั่งเลขาโทร: 098-765-4321</p>
+                            </div>
+                            <span class="text-[11px] text-neutral-400 mt-3">ถุงกระดาษรีไซเคิลพิมพ์ลายแบรนด์สีแดง-ดำ</span>
+                        </div>
+                    </div>
+
+                    <!-- Staff Uniform & Apron Mockup -->
+                    <div class="mt-8 pt-6 border-t border-neutral-800">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-4">
+                            Mockup View 3.2: เสื้อและผ้ากันเปื้อนพนักงาน (Staff Uniform)
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-neutral-950 p-5 rounded-2xl border border-neutral-800">
+                            <!-- Red Polo Shirt -->
+                            <div class="bg-neutral-900 p-4 rounded-xl flex items-center gap-4">
+                                <div class="w-24 h-24 bg-red-700 rounded-xl border border-red-500 flex items-center justify-center relative overflow-hidden">
+                                    <div class="w-8 h-8 rounded-full border border-amber-400 overflow-hidden bg-black absolute top-3 left-3 shadow">
+                                        <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                    </div>
+                                    <span class="text-[10px] text-red-200 absolute bottom-2 font-bold">ปักหน้าอกซ้าย</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-white">เสื้อโปโลพนักงานสีแดง</h5>
+                                    <p class="text-[10px] text-neutral-400 mt-1">เนื้อผ้า Cotton ระบายอากาศดี เหมาะกับงานย่าง</p>
+                                </div>
+                            </div>
+
+                            <!-- Black Apron with Red Accent -->
+                            <div class="bg-neutral-900 p-4 rounded-xl flex items-center gap-4">
+                                <div class="w-24 h-24 bg-neutral-950 rounded-xl border-2 border-red-600 flex flex-col items-center justify-center relative p-2">
+                                    <div class="w-10 h-10 rounded-full border border-amber-400 overflow-hidden bg-black mb-1">
+                                        <img class="logo-render w-full h-full object-cover" src="" alt="Logo">
+                                    </div>
+                                    <span class="text-[8px] text-amber-400 font-bold">บ๊อบ ไก่ย่าง</span>
+                                </div>
+                                <div>
+                                    <h5 class="text-xs font-bold text-white">ผ้ากันเปื้อนยีนส์สีดำสายแดง</h5>
+                                    <p class="text-[10px] text-neutral-400 mt-1">สกรีนโลโก้ร้านตรงกลาง เด่นชัด กันความร้อน</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 border-t border-neutral-900 py-4 px-6 text-center text-xs text-neutral-500 mt-auto">
+        <p>© 2026 บ๊อบ ไก่ย่าง สูตรเด็ด - ชุดออกแบบ Mockup หน้าร้าน สื่อสิ่งพิมพ์ และแบรนด์ดิ้ง</p>
+    </footer>
+
+    <script>
+        // Store image base64 state
+        let currentLogoUrl = "";
+
+        // Default logo embedded as SVG placeholder initially
+        const defaultLogoSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><circle cx='100' cy='100' r='95' fill='%239f1239' stroke='%23f59e0b' stroke-width='8'/><circle cx='100' cy='100' r='80' fill='%237f1d1d'/><text x='50%' y='45%' text-anchor='middle' fill='%23fbbf24' font-size='42' font-family='Kanit' font-weight='bold'>บ๊อบ</text><text x='50%' y='70%' text-anchor='middle' fill='%23ffffff' font-size='20' font-family='Prompt'>ไก่ย่างสูตรเด็ด</text></svg>`;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            currentLogoUrl = defaultLogoSvg;
+            updateAllRenders();
+
+            // Set default logo in preview
+            document.getElementById('logoPreview').src = currentLogoUrl;
+
+            // Input Event Listeners
+            document.getElementById('inputStoreName').addEventListener('input', updateAllRenders);
+            document.getElementById('inputSlogan').addEventListener('input', updateAllRenders);
+            document.getElementById('inputPhone').addEventListener('input', updateAllRenders);
+
+            // File Upload Listener
+            document.getElementById('logoInput').addEventListener('change', handleLogoUpload);
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-red-700', 'text-white', 'shadow-md');
+                btn.classList.add('text-neutral-400', 'hover:text-white', 'hover:bg-neutral-900');
+            });
+
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-neutral-400', 'hover:text-white', 'hover:bg-neutral-900');
+                activeBtn.classList.add('bg-red-700', 'text-white', 'shadow-md');
+            }
+        }
+
+        // Handle Custom Logo Upload
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentLogoUrl = e.target.result;
+                    document.getElementById('logoPreview').src = currentLogoUrl;
+                    updateAllRenders();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Update rendered texts and logos across all mockups
+        function updateAllRenders() {
+            const storeName = document.getElementById('inputStoreName').value || "บ๊อบ ไก่ย่าง สูตรเด็ด";
+            const slogan = document.getElementById('inputSlogan').value || "หอมกรุ่น · นุ่มฉ่ำ · อร่อยทุกคำ";
+            const phone = document.getElementById('inputPhone').value || "098-765-4321";
+
+            document.querySelectorAll('.store-name-render').forEach(el => el.innerText = storeName);
+            document.querySelectorAll('.slogan-render').forEach(el => el.innerText = slogan);
+            document.querySelectorAll('.phone-render').forEach(el => el.innerText = phone);
+
+            document.querySelectorAll('.logo-render').forEach(img => {
+                img.src = currentLogoUrl;
+            });
+            document.getElementById('headerLogo').src = currentLogoUrl;
+        }
+
+        // Theme Shade Switcher
+        function setThemeShade(shade) {
+            const kioskCard = document.getElementById('kioskCard');
+            if (shade === 'classic') {
+                kioskCard.style.borderColor = '#9f1239';
+                kioskCard.style.boxShadow = '0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(225, 29, 72, 0.4)';
+            } else if (shade === 'fire') {
+                kioskCard.style.borderColor = '#f59e0b';
+                kioskCard.style.boxShadow = '0 20px 40px rgba(0,0,0,0.8), 0 0 35px rgba(245, 158, 11, 0.6)';
+            } else if (shade === 'dark') {
+                kioskCard.style.borderColor = '#4c0519';
+                kioskCard.style.boxShadow = '0 20px 40px rgba(0,0,0,0.9)';
+            } else if (shade === 'neon') {
+                kioskCard.style.borderColor = '#e11d48';
+                kioskCard.style.boxShadow = '0 0 40px rgba(225, 29, 72, 0.9)';
+            }
+        }
+
+        // Gemini API Image Generation Function for Custom Banner
+        async function generateAIBanner() {
+            const userPrompt = document.getElementById('aiPrompt').value || "Grilled chicken barbecue with charcoal fire flame, delicious red thai style shop banner";
+            const statusEl = document.getElementById('aiStatus');
+            const btnGen = document.getElementById('btnGenerateAI');
+
+            statusEl.classList.remove('hidden');
+            btnGen.disabled = true;
+            btnGen.classList.add('opacity-50');
+
+            try {
+                const apiKey = ""; // Canvas runtime automatically supplies the API key
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{
+                        parts: [{ text: `A professional advertising photo for a Thai grilled chicken store called Bob Grilled Chicken. Theme color red, gold and charcoal fire. Description: ${userPrompt}` }]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['IMAGE'],
+                        imageConfig: { aspectRatio: "16:9" }
+                    }
+                };
+
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                if (part && part.inlineData?.data) {
+                    const generatedImageUrl = `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`;
+                    document.getElementById('bannerGeneratedPreview').src = generatedImageUrl;
+                    document.getElementById('deliveryCoverImg').src = generatedImageUrl;
+                } else {
+                    console.log("Image generation returned no image data, using fallback.");
+                }
+            } catch (error) {
+                console.error("AI Image Generation Error:", error);
+            } finally {
+                statusEl.classList.add('hidden');
+                btnGen.disabled = false;
+                btnGen.classList.remove('opacity-50');
+            }
+        }
+    </script>
+</body>
+</html>
